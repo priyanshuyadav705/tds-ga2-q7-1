@@ -27,10 +27,15 @@ app.add_middleware(
 )
 
 # Initialize OpenAI client with aipipe.org
+from openai import OpenAI
+import os
+
 client = OpenAI(
-    api_key=os.getenv('AIPIPE_TOKEN'),
-    base_url=os.getenv('AIPIPE_BASE_URL', 'https://aipipe.org/openai/v1')
+    api_key=os.getenv("AIPIPE_TOKEN"),
+    base_url="https://aipipe.org/openai/v1"
 )
+
+
 
 # Define request/response models using Pydantic
 class SimilarityRequest(BaseModel):
